@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURE — Lab-Grown Diamond & Personalised Jewellery</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5A3;
+    --gold-dark: #8B6F3E;
+    --black: #0A0806;
+    --cream: #F7F2EA;
+    --warm-gray: #2A2520;
+    --text-muted: #8A7D6E;
+    --glass: rgba(201,169,110,0.08);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:9999;
+    opacity:0.4;
+  }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; width:100%; z-index:100;
+    padding: 28px 60px;
+    display:flex; align-items:center; justify-content:space-between;
+    background: linear-gradient(to bottom, rgba(10,8,6,0.9) 0%, transparent 100%);
+    backdrop-filter: blur(2px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 300; letter-spacing: 0.3em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-logo span { font-style: italic; color: var(--gold-light); }
+  .nav-links { display:flex; gap:40px; list-style:none; }
+  .nav-links a {
+    color: var(--cream); text-decoration:none;
+    font-size:12px; letter-spacing:0.2em; text-transform:uppercase;
+    opacity:0.7; transition:opacity 0.3s, color 0.3s;
+  }
+  .nav-links a:hover { opacity:1; color:var(--gold); }
+  .nav-cta {
+    border:1px solid var(--gold);
+    padding:10px 28px; color:var(--gold);
+    text-decoration:none; font-size:11px; letter-spacing:0.25em;
+    text-transform:uppercase; transition:all 0.3s;
+  }
+  .nav-cta:hover { background:var(--gold); color:var(--black); }
+
+  /* HERO */
+  .hero {
+    height:100vh; position:relative; overflow:hidden;
+    display:flex; align-items:center;
+  }
+  .hero-bg {
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse 80% 80% at 70% 50%, #1a1208 0%, var(--black) 70%);
+  }
+  .hero-orbs {
+    position:absolute; inset:0; pointer-events:none;
+  }
+  .orb {
+    position:absolute; border-radius:50%;
+    filter: blur(80px); opacity:0.15;
+    animation: float 8s ease-in-out infinite;
+  }
+  .orb-1 { width:500px;height:500px; background:var(--gold); top:-100px; right:-50px; animation-delay:0s; }
+  .orb-2 { width:300px;height:300px; background:#8B6F3E; bottom:100px; right:200px; animation-delay:-3s; }
+  .orb-3 { width:200px;height:200px; background:var(--gold-light); top:40%; left:55%; animation-delay:-5s; }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .hero-content { padding:0 60px; position:relative; z-index:2; max-width:700px; }
+  .hero-eyebrow {
+    font-size:11px; letter-spacing:0.4em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:24px;
+    display:flex; align-items:center; gap:16px;
+  }
+  .hero-eyebrow::before {
+    content:''; display:block; width:40px; height:1px; background:var(--gold);
+  }
+  .hero-title {
+    font-family:'Cormorant Garamond', serif;
+    font-size: clamp(56px, 7vw, 96px);
+    font-weight:300; line-height:1.0;
+    margin-bottom:32px;
+  }
+  .hero-title em { font-style:italic; color:var(--gold-light); }
+  .hero-subtitle {
+    font-size:15px; line-height:1.8; opacity:0.7; margin-bottom:48px;
+    max-width:480px;
+  }
+  .hero-buttons { display:flex; gap:20px; flex-wrap:wrap; }
+  .btn-primary {
+    background:var(--gold); color:var(--black);
+    padding:16px 44px; text-decoration:none;
+    font-size:12px; letter-spacing:0.2em; text-transform:uppercase;
+    font-weight:500; transition:all 0.3s; border:none; cursor:pointer;
+  }
+  .btn-primary:hover { background:var(--gold-light); transform:translateY(-2px); }
+  .btn-outline {
+    border:1px solid rgba(201,169,110,0.4); color:var(--gold);
+    padding:16px 44px; text-decoration:none;
+    font-size:12px; letter-spacing:0.2em; text-transform:uppercase;
+    transition:all 0.3s;
+  }
+  .btn-outline:hover { border-color:var(--gold); background:var(--glass); }
+
+  /* DIAMOND VISUAL */
+  .hero-diamond {
+    position:absolute; right:8%; top:50%; transform:translateY(-50%);
+    width:420px; height:420px; pointer-events:none;
+  }
+  .diamond-svg { width:100%; height:100%; animation: rotate3d 20s linear infinite; }
+  @keyframes rotate3d {
+    0% { transform: rotateY(0deg) rotateX(10deg); }
+    100% { transform: rotateY(360deg) rotateX(10deg); }
+  }
+  .diamond-ring {
+    position:absolute; inset:-30px; border-radius:50%;
+    border:1px solid rgba(201,169,110,0.2);
+    animation: spin 15s linear infinite;
+  }
+  .diamond-ring-2 {
+    position:absolute; inset:-60px; border-radius:50%;
+    border:1px solid rgba(201,169,110,0.1);
+    animation: spin 25s linear infinite reverse;
+  }
+  @keyframes spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+
+  /* BADGES */
+  .trust-bar {
+    padding:20px 60px;
+    border-top:1px solid rgba(201,169,110,0.15);
+    border-bottom:1px solid rgba(201,169,110,0.15);
+    display:flex; justify-content:center; gap:80px; flex-wrap:wrap;
+    background: rgba(201,169,110,0.03);
+  }
+  .trust-item { display:flex; align-items:center; gap:12px; }
+  .trust-icon { font-size:20px; }
+  .trust-text { font-size:11px; letter-spacing:0.15em; text-transform:uppercase; opacity:0.7; }
+
+  /* SECTION BASE */
+  section { padding:120px 60px; }
+  .section-label {
+    font-size:10px; letter-spacing:0.4em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:16px;
+  }
+  .section-title {
+    font-family:'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight:300; line-height:1.15;
+    margin-bottom:20px;
+  }
+  .section-title em { font-style:italic; color:var(--gold-light); }
+
+  /* FEATURES — AI SECTION */
+  .ai-section {
+    background: linear-gradient(135deg, #0D0A07 0%, #120E09 50%, #0A0806 100%);
+    position:relative; overflow:hidden;
+  }
+  .ai-section::before {
+    content:'AI';
+    position:absolute; right:-60px; top:50%; transform:translateY(-50%);
+    font-family:'Cormorant Garamond', serif;
+    font-size:400px; font-weight:300; letter-spacing:-20px;
+    color:rgba(201,169,110,0.03); pointer-events:none;
+  }
+  .ai-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; max-width:1200px; margin:0 auto; }
+  .ai-features-list { display:flex; flex-direction:column; gap:40px; }
+  .ai-feature {
+    display:flex; gap:24px; align-items:flex-start;
+    padding:32px; border:1px solid rgba(201,169,110,0.1);
+    background:var(--glass);
+    transition:all 0.4s; cursor:pointer; position:relative; overflow:hidden;
+  }
+  .ai-feature::before {
+    content:''; position:absolute; left:0; top:0; bottom:0; width:2px;
+    background:var(--gold); transform:scaleY(0); transition:transform 0.3s; transform-origin:top;
+  }
+  .ai-feature:hover::before { transform:scaleY(1); }
+  .ai-feature:hover { border-color:rgba(201,169,110,0.3); background:rgba(201,169,110,0.12); }
+  .ai-feature-icon { font-size:32px; flex-shrink:0; }
+  .ai-feature-title { font-size:14px; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px; color:var(--gold); }
+  .ai-feature-desc { font-size:14px; line-height:1.7; opacity:0.65; }
+
+  /* AI DEMO CARD */
+  .ai-demo {
+    background: linear-gradient(145deg, #1a1208, #0f0c07);
+    border:1px solid rgba(201,169,110,0.2);
+    padding:48px; position:relative; overflow:hidden;
+  }
+  .ai-demo::after {
+    content:''; position:absolute; top:-50%; right:-50%;
+    width:300px; height:300px; border-radius:50%;
+    background:radial-gradient(circle, rgba(201,169,110,0.1) 0%, transparent 70%);
+  }
+  .ai-demo-label { font-size:10px; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:24px; display:flex; align-items:center; gap:8px; }
+  .ai-dot { width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .ai-prompt-area {
+    background:rgba(0,0,0,0.3); border:1px solid rgba(201,169,110,0.15);
+    padding:20px; margin-bottom:20px; font-size:14px; line-height:1.6; color:var(--cream); opacity:0.8;
+  }
+  .ai-suggestions { display:flex; flex-direction:column; gap:12px; }
+  .ai-suggestion {
+    padding:14px 18px; border:1px solid rgba(201,169,110,0.15);
+    font-size:13px; opacity:0.7; cursor:pointer; transition:all 0.3s;
+    position:relative; overflow:hidden;
+  }
+  .ai-suggestion::before {
+    content:''; position:absolute; left:-100%; top:0; bottom:0; width:100%;
+    background:linear-gradient(90deg, transparent, rgba(201,169,110,0.1), transparent);
+    transition:left 0.5s;
+  }
+  .ai-suggestion:hover::before { left:100%; }
+  .ai-suggestion:hover { border-color:var(--gold); opacity:1; color:var(--gold-light); }
+  .ai-result {
+    margin-top:20px; padding:20px; border:1px solid rgba(201,169,110,0.2);
+    background:rgba(201,169,110,0.05); display:none;
+  }
+  .ai-result.show { display:block; animation:fadeInUp 0.5s ease; }
+  @keyframes fadeInUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+  /* FEATURES SECTION */
+  .features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; max-width:1200px; margin:60px auto 0; }
+  .feature-card {
+    padding:60px 40px; background:rgba(201,169,110,0.03);
+    border:1px solid rgba(201,169,110,0.08);
+    transition:all 0.4s; position:relative; overflow:hidden;
+  }
+  .feature-card:hover { background:rgba(201,169,110,0.07); border-color:rgba(201,169,110,0.2); transform:translateY(-4px); }
+  .feature-number { font-family:'Cormorant Garamond',serif; font-size:80px; font-weight:300; color:rgba(201,169,110,0.08); position:absolute; top:20px; right:30px; line-height:1; }
+  .feature-icon-big { font-size:40px; margin-bottom:24px; }
+  .feature-card-title { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:300; margin-bottom:16px; color:var(--gold-light); }
+  .feature-card-desc { font-size:14px; line-height:1.8; opacity:0.6; }
+
+  /* CUSTOMIZER */
+  .customizer {
+    background: linear-gradient(to bottom, var(--black), #0f0b07);
+    text-align:center;
+  }
+  .customizer-title { max-width:600px; margin:0 auto 60px; }
+  .customizer-app {
+    max-width:900px; margin:0 auto;
+    background:linear-gradient(145deg, #141008, #0c0a06);
+    border:1px solid rgba(201,169,110,0.2);
+    display:grid; grid-template-columns:300px 1fr; overflow:hidden;
+  }
+  .customizer-panel { padding:40px; border-right:1px solid rgba(201,169,110,0.1); }
+  .customizer-panel-title { font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:24px; }
+  .option-group { margin-bottom:32px; }
+  .option-label { font-size:12px; letter-spacing:0.15em; text-transform:uppercase; opacity:0.5; margin-bottom:12px; }
+  .option-chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip {
+    padding:6px 16px; border:1px solid rgba(201,169,110,0.2);
+    font-size:12px; cursor:pointer; transition:all 0.3s;
+  }
+  .chip:hover, .chip.active { border-color:var(--gold); color:var(--gold); background:rgba(201,169,110,0.1); }
+  .customizer-preview {
+    display:flex; align-items:center; justify-content:center;
+    position:relative; overflow:hidden; background:radial-gradient(ellipse at center, #1a1208 0%, #080604 100%);
+    min-height:400px;
+  }
+  .preview-ring {
+    width:200px; height:200px; border-radius:50%;
+    border:12px solid transparent;
+    background:linear-gradient(var(--black),var(--black)) padding-box, linear-gradient(135deg, #C9A96E, #8B6F3E, #E8D5A3, #C9A96E) border-box;
+    display:flex; align-items:center; justify-content:center;
+    animation: shimmer 3s ease-in-out infinite;
+    position:relative;
+  }
+  @keyframes shimmer { 0%,100%{filter:brightness(1)} 50%{filter:brightness(1.3)} }
+  .preview-stone {
+    width:60px; height:60px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(200,220,255,0.5) 40%, rgba(100,150,200,0.3));
+    box-shadow: 0 0 30px rgba(201,169,110,0.5), inset 0 0 20px rgba(255,255,255,0.2);
+    transition:all 0.5s;
+  }
+  .preview-label {
+    position:absolute; bottom:30px; left:50%; transform:translateX(-50%);
+    font-size:12px; letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--gold); opacity:0.7; white-space:nowrap;
+  }
+
+  /* ANTI TARNISH SECTION */
+  .antitarnish {
+    display:grid; grid-template-columns:1fr 1fr; gap:0; max-width:100%;
+  }
+  .at-visual {
+    background:linear-gradient(135deg, #1a1208 0%, #0f0c07 100%);
+    padding:120px 80px;
+    display:flex; flex-direction:column; justify-content:center;
+    border-right:1px solid rgba(201,169,110,0.1);
+    position:relative; overflow:hidden;
+  }
+  .at-visual::before {
+    content:'∞'; font-size:300px; position:absolute; right:-50px; top:50%; transform:translateY(-50%);
+    color:rgba(201,169,110,0.04); font-family:serif; pointer-events:none;
+  }
+  .at-content { padding:120px 80px; display:flex; flex-direction:column; justify-content:center; }
+  .at-stats { display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:48px; }
+  .stat-item { padding:32px; border:1px solid rgba(201,169,110,0.1); }
+  .stat-number { font-family:'Cormorant Garamond',serif; font-size:48px; font-weight:300; color:var(--gold); line-height:1; margin-bottom:8px; }
+  .stat-label { font-size:11px; letter-spacing:0.15em; text-transform:uppercase; opacity:0.5; }
+
+  /* PERSONALIZATION */
+  .personal-section { background:var(--black); text-align:center; }
+  .personal-steps { display:flex; justify-content:center; gap:0; margin-top:80px; position:relative; }
+  .personal-steps::before {
+    content:''; position:absolute; top:30px; left:20%; right:20%; height:1px;
+    background:linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .step { flex:1; max-width:200px; padding:0 20px; }
+  .step-num {
+    width:60px;height:60px;border-radius:50%;
+    background:linear-gradient(135deg, var(--gold-dark), var(--gold));
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 24px; font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:300; color:var(--black);
+  }
+  .step-title { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:300; color:var(--gold-light); margin-bottom:12px; }
+  .step-desc { font-size:13px; line-height:1.7; opacity:0.6; }
+
+  /* CTA */
+  .cta-section {
+    text-align:center; padding:160px 60px;
+    background:linear-gradient(135deg, #0f0b07 0%, #1a1208 50%, #0f0b07 100%);
+    position:relative; overflow:hidden;
+  }
+  .cta-section::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,169,110,0.08) 0%, transparent 70%);
+  }
+  .cta-title { font-family:'Cormorant Garamond',serif; font-size:clamp(40px,5vw,72px); font-weight:300; margin-bottom:24px; }
+  .cta-sub { font-size:15px; opacity:0.6; margin-bottom:48px; }
+
+  /* FOOTER */
+  footer {
+    padding:60px; border-top:1px solid rgba(201,169,110,0.1);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px;
+  }
+  .footer-logo { font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:300; color:var(--gold); letter-spacing:0.3em; }
+  .footer-links { display:flex; gap:32px; }
+  .footer-links a { font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--cream); opacity:0.5; text-decoration:none; transition:opacity 0.3s; }
+  .footer-links a:hover { opacity:1; color:var(--gold); }
+  .footer-copy { font-size:11px; opacity:0.3; letter-spacing:0.1em; }
+
+  /* SCROLL ANIMATIONS */
+  .reveal { opacity:0; transform:translateY(40px); transition:all 0.8s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* RESPONSIVE */
+  @media(max-width:900px) {
+    nav { padding:20px 24px; }
+    .nav-links { display:none; }
+    section { padding:80px 24px; }
+    .hero-content { padding:0 24px; }
+    .hero-diamond { display:none; }
+    .ai-grid { grid-template-columns:1fr; gap:40px; }
+    .features-grid { grid-template-columns:1fr; }
+    .customizer-app { grid-template-columns:1fr; }
+    .antitarnish { grid-template-columns:1fr; }
+    .at-visual, .at-content { padding:60px 24px; }
+    .personal-steps { flex-direction:column; align-items:center; }
+    .personal-steps::before { display:none; }
+    .trust-bar { gap:30px; padding:20px 24px; }
+    footer { flex-direction:column; padding:40px 24px; text-align:center; }
+    .footer-links { flex-wrap:wrap; justify-content:center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">AUR<span>E</span></a>
+  <ul class="nav-links">
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#lab-diamonds">Lab Diamonds</a></li>
+    <li><a href="#personalise">Personalise</a></li>
+    <li><a href="#ai">AI Stylist</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="#personalise" class="nav-cta">Design Yours</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Ethical Luxury Since 2020</div>
+    <h1 class="hero-title">
+      Jewellery That<br>Tells Your<br><em>Story</em>
+    </h1>
+    <p class="hero-subtitle">Handcrafted anti-tarnish jewellery with certified lab-grown diamonds. Personalised to perfection — powered by AI.</p>
+    <div class="hero-buttons">
+      <a href="#ai" class="btn-primary">Explore with AI Stylist</a>
+      <a href="#collections" class="btn-outline">View Collections</a>
+    </div>
+  </div>
+  <div class="hero-diamond">
+    <div class="diamond-ring"></div>
+    <div class="diamond-ring-2"></div>
+    <svg class="diamond-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="dg1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E8D5A3"/>
+          <stop offset="40%" stop-color="#C9A96E"/>
+          <stop offset="100%" stop-color="#8B6F3E"/>
+        </linearGradient>
+        <linearGradient id="dg2" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="rgba(255,255,255,0.5)"/>
+          <stop offset="100%" stop-color="rgba(201,169,110,0.2)"/>
+        </linearGradient>
+      </defs>
+      <!-- Diamond shape -->
+      <polygon points="100,20 160,75 100,180 40,75" fill="url(#dg1)" opacity="0.8"/>
+      <polygon points="100,20 160,75 100,75" fill="rgba(255,255,255,0.3)"/>
+      <polygon points="100,20 40,75 100,75" fill="rgba(201,169,110,0.4)"/>
+      <polygon points="100,75 160,75 100,180" fill="rgba(100,70,30,0.5)"/>
+      <polygon points="100,75 40,75 100,180" fill="rgba(80,50,20,0.6)"/>
+      <polygon points="100,20 160,75 100,180 40,75" fill="none" stroke="url(#dg2)" stroke-width="0.5"/>
+      <!-- Shine -->
+      <ellipse cx="120" cy="55" rx="8" ry="12" fill="rgba(255,255,255,0.4)" transform="rotate(-30 120 55)"/>
+      <ellipse cx="130" cy="65" rx="3" ry="5" fill="rgba(255,255,255,0.3)" transform="rotate(-30 130 65)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">💎</span><span class="trust-text">IGI Certified Lab Diamonds</span></div>
+  <div class="trust-item"><span class="trust-icon">✨</span><span class="trust-text">Anti-Tarnish Guarantee</span></div>
+  <div class="trust-item"><span class="trust-icon">🎨</span><span class="trust-text">100% Personalised</span></div>
+  <div class="trust-item"><span class="trust-icon">🤖</span><span class="trust-text">AI Styling Assistant</span></div>
+  <div class="trust-item"><span class="trust-icon">🌱</span><span class="trust-text">Sustainably Crafted</span></div>
+</div>
+
+<!-- FEATURES SECTION -->
+<section id="collections" style="text-align:center;">
+  <div class="section-label">Why Aure</div>
+  <h2 class="section-title reveal">The Future of <em>Fine Jewellery</em></h2>
+  <p style="opacity:0.6;max-width:560px;margin:0 auto;font-size:15px;line-height:1.8;" class="reveal">Four pillars of excellence that set Aure apart from every jeweller in the world.</p>
+  <div class="features-grid reveal">
+    <div class="feature-card">
+      <div class="feature-number">01</div>
+      <div class="feature-icon-big">💎</div>
+      <h3 class="feature-card-title">Lab-Grown Diamonds</h3>
+      <p class="feature-card-desc">Chemically, physically, and optically identical to mined diamonds. IGI & GIA certified. Up to 70% more affordable with zero environmental impact.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-number">02</div>
+      <div class="feature-icon-big">🛡️</div>
+      <h3 class="feature-card-title">Anti-Tarnish Technology</h3>
+      <p class="feature-card-desc">Proprietary 5-layer coating process ensures your jewellery stays brilliant for years. Sweat-proof, water-resistant, and tested to last 1000+ wears.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-number">03</div>
+      <div class="feature-icon-big">✍️</div>
+      <h3 class="feature-card-title">Custom & Personalised</h3>
+      <p class="feature-card-desc">Engravings, birthstones, initials, custom cuts. Every piece is uniquely yours — designed in collaboration, crafted by master artisans.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AI SECTION -->
+<section id="ai" class="ai-section">
+  <div class="ai-grid">
+    <div>
+      <div class="section-label reveal">AI-Powered Experience</div>
+      <h2 class="section-title reveal">Meet Your Personal<br><em>Jewellery Stylist</em></h2>
+      <p style="opacity:0.6;font-size:15px;line-height:1.8;margin-bottom:48px;" class="reveal">Our AI understands your style, occasion, budget, and personality to recommend the perfect piece — or help you design one from scratch.</p>
+      <div class="ai-features-list reveal">
+        <div class="ai-feature">
+          <div class="ai-feature-icon">🪄</div>
+          <div>
+            <div class="ai-feature-title">Style DNA Analysis</div>
+            <div class="ai-feature-desc">Answer 5 questions, get personalised recommendations tailored to your unique taste.</div>
+          </div>
+        </div>
+        <div class="ai-feature">
+          <div class="ai-feature-icon">📸</div>
+          <div>
+            <div class="ai-feature-title">Virtual Try-On</div>
+            <div class="ai-feature-desc">Upload your photo and see how any piece looks on you before purchasing.</div>
+          </div>
+        </div>
+        <div class="ai-feature">
+          <div class="ai-feature-icon">💬</div>
+          <div>
+            <div class="ai-feature-title">Design Collaborator</div>
+            <div class="ai-feature-desc">Describe your dream piece in natural language. Our AI renders it instantly.</div>
+          </div>
+        </div>
+        <div class="ai-feature">
+          <div class="ai-feature-icon">💰</div>
+          <div>
+            <div class="ai-feature-title">Smart Budget Matcher</div>
+            <div class="ai-feature-desc">Get the best possible piece within your budget, with transparent pricing breakdowns.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ai-demo reveal">
+      <div class="ai-demo-label"><div class="ai-dot"></div> Aure AI Stylist — Live Demo</div>
+      <div class="ai-prompt-area">
+        💬 "I need something elegant for my anniversary dinner, I love minimal designs, budget around ₹25,000..."
+      </div>
+      <p style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;opacity:0.4;margin-bottom:12px;">AI suggests:</p>
+      <div class="ai-suggestions">
+        <div class="ai-suggestion" onclick="showResult(this)">✦ Solitaire Diamond Pendant — 0.3ct Lab-Grown, Anti-tarnish 18K Gold Chain · ₹22,500</div>
+        <div class="ai-suggestion" onclick="showResult(this)">✦ Pavé Diamond Tennis Bracelet — Minimal setting, 14K White Gold · ₹24,800</div>
+        <div class="ai-suggestion" onclick="showResult(this)">✦ Custom Engraved Diamond Ring — Your initials, 18K Rose Gold · ₹23,200</div>
+      </div>
+      <div class="ai-result" id="ai-result">
+        <p style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">✓ Added to Your Wishlist</p>
+        <p style="font-size:13px;opacity:0.7;">Would you like to personalise this piece — add an engraving, change the metal, or adjust the stone size?</p>
+        <div style="margin-top:16px;display:flex;gap:12px;">
+          <button class="btn-primary" style="font-size:11px;padding:10px 20px;">Personalise</button>
+          <button class="btn-outline" style="font-size:11px;padding:10px 20px;cursor:pointer;">Virtual Try-On</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANTI-TARNISH SECTION -->
+<section style="padding:0;" id="about">
+  <div class="antitarnish">
+    <div class="at-visual">
+      <div class="section-label reveal">Anti-Tarnish Technology</div>
+      <h2 class="section-title reveal">Brilliance That<br><em>Never</em> Fades</h2>
+      <p style="opacity:0.6;font-size:15px;line-height:1.8;margin-bottom:40px;" class="reveal">Our patented 5-layer nano-coating process creates an invisible shield that protects your jewellery from oxidation, sweat, humidity, and daily wear.</p>
+      <div class="at-stats reveal">
+        <div class="stat-item">
+          <div class="stat-number">5×</div>
+          <div class="stat-label">Longer Lasting</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">1000+</div>
+          <div class="stat-label">Wear Tested</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Waterproof</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Shine Guarantee</div>
+        </div>
+      </div>
+    </div>
+    <div class="at-content">
+      <div class="section-label reveal">The Process</div>
+      <h2 class="section-title reveal">5 Layers of<br><em>Protection</em></h2>
+      <div style="margin-top:40px;" class="reveal">
+        <div style="display:flex;gap:24px;align-items:flex-start;margin-bottom:32px;">
+          <div style="width:36px;height:36px;background:linear-gradient(135deg,#C9A96E,#8B6F3E);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:var(--black);flex-shrink:0;">1</div>
+          <div><strong style="font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold-light);">Copper Base</strong><p style="font-size:13px;opacity:0.6;margin-top:6px;line-height:1.7;">Premium copper alloy substrate for strength and conductivity.</p></div>
+        </div>
+        <div style="display:flex;gap:24px;align-items:flex-start;margin-bottom:32px;">
+          <div style="width:36px;height:36px;background:linear-gradient(135deg,#C9A96E,#8B6F3E);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:var(--black);flex-shrink:0;">2</div>
+          <div><strong style="font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold-light);">Nickel Barrier</strong><p style="font-size:13px;opacity:0.6;margin-top:6px;line-height:1.7;">Prevents metal migration and enhances adhesion for upper layers.</p></div>
+        </div>
+        <div style="display:flex;gap:24px;align-items:flex-start;margin-bottom:32px;">
+          <div style="width:36px;height:36px;background:linear-gradient(135deg,#C9A96E,#8B6F3E);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:var(--black);flex-shrink:0;">3</div>
+          <div><strong style="font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold-light);">18K Gold Flash</strong><p style="font-size:13px;opacity:0.6;margin-top:6px;line-height:1.7;">Genuine gold layer for authentic colour and luxury feel.</p></div>
+        </div>
+        <div style="display:flex;gap:24px;align-items:flex-start;margin-bottom:32px;">
+          <div style="width:36px;height:36px;background:linear-gradient(135deg,#C9A96E,#8B6F3E);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:var(--black);flex-shrink:0;">4</div>
+          <div><strong style="font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold-light);">PVD Hardcoat</strong><p style="font-size:13px;opacity:0.6;margin-top:6px;line-height:1.7;">Physical Vapour Deposition creates an ultra-hard, scratch-resistant finish.</p></div>
+        </div>
+        <div style="display:flex;gap:24px;align-items:flex-start;">
+          <div style="width:36px;height:36px;background:linear-gradient(135deg,#C9A96E,#8B6F3E);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:var(--black);flex-shrink:0;">5</div>
+          <div><strong style="font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold-light);">Nano-Shield Sealant</strong><p style="font-size:13px;opacity:0.6;margin-top:6px;line-height:1.7;">Invisible molecular barrier against moisture, sweat, and oxidation.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONALISATION STEPS -->
+<section id="personalise" class="personal-section">
+  <div class="section-label reveal">Your Vision, Our Craft</div>
+  <h2 class="section-title reveal" style="max-width:600px;margin:0 auto 16px;">How We Create<br>Your <em>Perfect Piece</em></h2>
+  <p style="opacity:0.6;font-size:15px;max-width:480px;margin:0 auto;" class="reveal">From concept to creation in 4 simple steps.</p>
+  <div class="personal-steps reveal">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-title">Describe</div>
+      <p class="step-desc">Tell us your vision, occasion, and preferences via AI chat or consultation.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-title">Design</div>
+      <p class="step-desc">Our AI renders your piece in 3D. Tweak until it's perfect.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-title">Craft</div>
+      <p class="step-desc">Master artisans handcraft your jewellery with lab-grown diamonds.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-title">Deliver</div>
+      <p class="step-desc">Packaged in our signature box, delivered with a certificate of authenticity.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMIZER DEMO -->
+<section style="background:#080604;padding:80px 60px;">
+  <div class="section-label reveal" style="text-align:center;">Interactive Builder</div>
+  <h2 class="section-title reveal" style="text-align:center;">Design Your Ring <em>Now</em></h2>
+  <div class="customizer-app reveal">
+    <div class="customizer-panel">
+      <div class="customizer-panel-title">Customise</div>
+      <div class="option-group">
+        <div class="option-label">Metal</div>
+        <div class="option-chips">
+          <div class="chip active">18K Gold</div>
+          <div class="chip">Rose Gold</div>
+          <div class="chip">White Gold</div>
+          <div class="chip">Platinum</div>
+        </div>
+      </div>
+      <div class="option-group">
+        <div class="option-label">Stone</div>
+        <div class="option-chips">
+          <div class="chip active">Diamond</div>
+          <div class="chip">Emerald</div>
+          <div class="chip">Sapphire</div>
+          <div class="chip">Ruby</div>
+        </div>
+      </div>
+      <div class="option-group">
+        <div class="option-label">Setting</div>
+        <div class="option-chips">
+          <div class="chip active">Solitaire</div>
+          <div class="chip">Pavé</div>
+          <div class="chip">Halo</div>
+          <div class="chip">Three Stone</div>
+        </div>
+      </div>
+      <div class="option-group">
+        <div class="option-label">Engraving</div>
+        <input type="text" placeholder="Add initials or date..." style="width:100%;background:rgba(201,169,110,0.05);border:1px solid rgba(201,169,110,0.2);padding:10px 14px;color:var(--cream);font-family:'Jost',sans-serif;font-size:13px;outline:none;">
+      </div>
+      <button class="btn-primary" style="width:100%;border:none;cursor:pointer;margin-top:8px;">Get Quote</button>
+    </div>
+    <div class="customizer-preview">
+      <div class="preview-ring">
+        <div class="preview-stone"></div>
+      </div>
+      <div class="preview-label">Your Custom Ring — 3D Preview</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-label reveal">Begin Your Journey</div>
+  <h2 class="cta-title reveal">Ready to Wear <em>Your Story</em>?</h2>
+  <p class="cta-sub reveal">Chat with our AI stylist, design your piece, or book a virtual consultation today.</p>
+  <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;" class="reveal">
+    <a href="#ai" class="btn-primary">Chat with AI Stylist</a>
+    <a href="#personalise" class="btn-outline">Book Consultation</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AURE</div>
+  <div class="footer-links">
+    <a href="#">Collections</a>
+    <a href="#">Lab Diamonds</a>
+    <a href="#">Personalise</a>
+    <a href="#">Care Guide</a>
+    <a href="#">About Us</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Aure Jewels. All rights reserved.</div>
+</footer>
+
+<script>
+  // Chip interaction
+  document.querySelectorAll('.option-chips').forEach(group => {
+    group.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        group.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        updatePreview();
+      });
+    });
+  });
+
+  const stoneColors = {
+    'Diamond': 'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.95), rgba(200,220,255,0.6) 40%, rgba(100,150,200,0.3))',
+    'Emerald': 'radial-gradient(circle at 30% 30%, rgba(150,255,150,0.95), rgba(0,180,0,0.5) 40%, rgba(0,100,0,0.4))',
+    'Sapphire': 'radial-gradient(circle at 30% 30%, rgba(150,150,255,0.95), rgba(0,0,200,0.5) 40%, rgba(0,0,120,0.4))',
+    'Ruby': 'radial-gradient(circle at 30% 30%, rgba(255,150,150,0.95), rgba(200,0,0,0.5) 40%, rgba(120,0,0,0.4))'
+  };
+  const metalBg = {
+    '18K Gold': 'linear-gradient(var(--black),var(--black)) padding-box, linear-gradient(135deg, #C9A96E, #8B6F3E, #E8D5A3) border-box',
+    'Rose Gold': 'linear-gradient(var(--black),var(--black)) padding-box, linear-gradient(135deg, #E8A896, #C9765E, #F0C4B8) border-box',
+    'White Gold': 'linear-gradient(var(--black),var(--black)) padding-box, linear-gradient(135deg, #E8E8E8, #B0B0B0, #F5F5F5) border-box',
+    'Platinum': 'linear-gradient(var(--black),var(--black)) padding-box, linear-gradient(135deg, #D0D8E8, #A0B0C0, #E0E8F0) border-box'
+  };
+
+  function updatePreview() {
+    const activeStone = document.querySelector('.option-chips:nth-child(2) .chip.active')?.textContent || 'Diamond';
+    const activeMetal = document.querySelector('.option-chips:nth-child(1) .chip.active')?.textContent || '18K Gold';
+    const stone = document.querySelector('.preview-stone');
+    const ring = document.querySelector('.preview-ring');
+    if (stone && stoneColors[activeStone]) stone.style.background = stoneColors[activeStone];
+    if (ring && metalBg[activeMetal]) ring.style.background = metalBg[activeMetal];
+  }
+
+  function showResult(el) {
+    document.querySelectorAll('.ai-suggestion').forEach(s => s.style.opacity='0.4');
+    el.style.opacity='1'; el.style.color='var(--gold-light)'; el.style.borderColor='var(--gold)';
+    document.getElementById('ai-result').classList.add('show');
+  }
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
